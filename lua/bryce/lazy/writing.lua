@@ -19,7 +19,9 @@ return {
     "reedes/vim-pencil",
     ft = prose,
     init = function()
-      vim.g["pencil#wrapModeDefault"] = "soft"
+      -- hard wrap at 80 to match textwidth in after/ftplugin/markdown.lua
+      vim.g["pencil#wrapModeDefault"] = "hard"
+      vim.g["pencil#textwidth"] = 80
       vim.g["pencil#autoformat"] = 0
       vim.api.nvim_create_autocmd("FileType", {
         pattern = prose,
