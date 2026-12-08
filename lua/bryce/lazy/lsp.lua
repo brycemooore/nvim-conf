@@ -50,13 +50,15 @@ return {
     require("mason").setup()
     require("mason-lspconfig").setup({
       ensure_installed = {
-        "lua_ls", "ts_ls", "pyright", "jdtls", "html", "cssls", "jsonls", "harper_ls",
+        "lua_ls", "ts_ls", "pyright", "html", "cssls", "jsonls", "harper_ls",
       },
       automatic_enable = { exclude = { "harper_ls" } },
     })
 
     -- rust-analyzer comes from rustup, not Mason, so enable it explicitly
     vim.lsp.enable("rust_analyzer")
+    -- jdtls comes from Homebrew (`brew install jdtls`); Mason's pinned snapshot 404s
+    vim.lsp.enable("jdtls")
 
     -- Grammar/style checker for prose files; off by default, toggle with <leader>zg
     vim.lsp.config("harper_ls", { filetypes = { "markdown", "text" } })

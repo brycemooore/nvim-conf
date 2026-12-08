@@ -44,9 +44,10 @@ To sync plugins to the pinned versions after a `git pull`, run `:Lazy restore`.
 | --- | --- | --- |
 | [rustup](https://rustup.rs) (provides `rust-analyzer`) | Rust LSP, not installed by Mason | `rustup component add rust-analyzer` |
 | [cargo-nextest](https://github.com/nextest-rs/nextest) | Rust tests via neotest-rust | `cargo install cargo-nextest --locked` |
-| A JDK | `jdtls` (Java LSP) | `brew install openjdk` |
+| A JDK | Runtime for `jdtls` | `sdk install java` or `brew install openjdk` |
+| [jdtls](https://github.com/eclipse-jdtls/eclipse.jdt.ls) | Java LSP, from Homebrew instead of Mason ([why](docs/jdtls.md)) | `brew install jdtls` |
 
-LSP servers installed automatically by [Mason](https://github.com/mason-org/mason.nvim): `lua_ls`, `ts_ls`, `pyright`, `jdtls`, `html`, `cssls`, `jsonls`, `harper_ls`.
+LSP servers installed automatically by [Mason](https://github.com/mason-org/mason.nvim): `lua_ls`, `ts_ls`, `pyright`, `html`, `cssls`, `jsonls`, `harper_ls`.
 
 ## Plugins
 
