@@ -2,7 +2,8 @@ return {
   "sindrets/diffview.nvim",
   cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory", "DiffviewToggleFiles", "DiffviewFocusFiles", "DiffviewRefresh" },
   keys = {
-    { "<leader>gd", "<cmd>DiffviewOpen master<CR>", desc = "Diff master vs working tree" },
+    { "<leader>gd", "<cmd>DiffviewOpen<CR>", desc = "Diff working tree" },
+    { "<leader>gdm", "<cmd>DiffviewOpen master<CR>", desc = "Diff master vs working tree" },
     { "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", desc = "File history" },
     { "<leader>gH", "<cmd>DiffviewFileHistory<CR>", desc = "Repo history" },
     { "<leader>gh", ":DiffviewFileHistory<CR>", mode = "v", desc = "Selection history" },
