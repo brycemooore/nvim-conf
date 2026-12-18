@@ -47,6 +47,18 @@ return {
       },
     })
 
+    -- Use the project's .venv when one exists, so imports resolve without activating it first
+    -- Modify settings in place: the client already holds a reference to this table
+    vim.lsp.config("pyright", {
+      settings = { python = {} },
+      before_init = function(_, config)
+        local python = config.root_dir and config.root_dir .. "/.venv/bin/python"
+        if python and vim.uv.fs_stat(python) then
+          config.settings.python.pythonPath = python
+        end
+      end,
+    })
+
     require("mason").setup()
     require("mason-lspconfig").setup({
       ensure_installed = {
